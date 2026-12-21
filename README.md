@@ -1,6 +1,33 @@
 # SignBridge
 
-Real-time Indian Sign Language (ISL) translator in the browser. It turns signs into text and speech, and text into an animated signing hand.
+**Browser-based Indian Sign Language (ISL) learning and recognition prototype.**
+
+MediaPipe · k-NN · Python · FastAPI · PyTorch · ONNX
+
+[Try the local demo](#run-the-demo-for-the-presentation) · [Backend API](backend/README.md) · [Training pipeline](training/README.md)
+
+The working prototype learns a small user-taught vocabulary from camera landmarks, speaks recognized labels, and replays recorded gestures. It is not yet a general-purpose ISL translator.
+
+```mermaid
+flowchart LR
+  A[Camera] --> B[MediaPipe landmarks]
+  B --> C[User-taught k-NN]
+  C --> D[Caption and speech]
+  B -. consented contribution .-> E[FastAPI storage]
+  E -. future training data .-> F[BiLSTM or Transformer]
+  F -. export .-> G[ONNX model]
+```
+
+## Implementation status
+
+| Component | Status |
+|---|---|
+| Browser k-NN recognition and gesture replay | Prototype implementation |
+| Learner accounts, contributions and practice | Backend implementation; local setup required |
+| BiLSTM / Transformer training and ONNX export | Pipeline included; see training documentation |
+| Signer-independent accuracy | No verified benchmark claimed here |
+
+This is an accessibility research prototype: vocabulary coverage, varied signers, lighting conditions and validation with ISL users remain important limitations.
 
 ```
 signbridge/
@@ -12,7 +39,9 @@ signbridge/
 ## Run the demo (for the presentation)
 
 ```bash
-python -m http.server 5173 --directory signbridge/demo
+git clone https://github.com/rajukumar-tech/signbridge.git
+cd signbridge
+python -m http.server 5173 --directory demo
 ```
 
 Open http://localhost:5173 in Chrome or Edge. The camera works on `localhost` without HTTPS.
@@ -27,7 +56,7 @@ Open http://localhost:5173 in Chrome or Edge. The camera works on `localhost` wi
 
 Demo tips: use good front lighting and keep both hands in frame. Teach signs that look clearly different. Record each word 2–3 times, from slightly different positions. **Export dataset** saves what you taught, so you can re-import it on the presentation laptop.
 
-The demo uses a per-user k-NN classifier so it can learn from a few seconds of data. The full project replaces it with the LSTM/Transformer from `training/`, exported to ONNX and run with onnxruntime-web.
+The demo uses a per-user k-NN classifier so it can learn from a few seconds of data. The training pipeline is designed to support a future LSTM/Transformer replacement exported to ONNX for browser inference. The current demo uses k-NN.
 
 ## Full-project roadmap (4 weeks)
 
