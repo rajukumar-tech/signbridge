@@ -1,5 +1,7 @@
 # SignBridge
 
+[Public browser demo](https://signbridge-raju-demo.vercel.app) · [Fresh verification results](TEST_RESULTS.md)
+
 **Browser-based Indian Sign Language (ISL) learning and recognition prototype.**
 
 MediaPipe · k-NN · Python · FastAPI · PyTorch · ONNX
